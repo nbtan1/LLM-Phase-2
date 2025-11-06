@@ -4,12 +4,15 @@ import { matchService } from '../services/matchService'
 import type { ComparisonResult } from '../types/Comparison'
 import { MatchResult } from '../components/MatchResult'
 import { getDummyCv, LEVELS, LEVEL_LABELS, ROLES, ROLE_LABELS } from '../utils/dummyCvs'
+import { getDummyJd } from '../utils/dummyJds'
 
 export default function Compare() {
   const [cv, setCv] = useState('')
   const [jd, setJd] = useState('')
   const [selectedRole, setSelectedRole] = useState<'product_manager' | 'truck_driver' | 'barista'>('product_manager')
   const [selectedLevel, setSelectedLevel] = useState<'junior' | 'mid' | 'senior'>('junior')
+  const [selectedJdRole, setSelectedJdRole] = useState<'product_manager' | 'truck_driver' | 'barista'>('product_manager')
+  const [selectedJdLevel, setSelectedJdLevel] = useState<'junior' | 'mid' | 'senior'>('junior')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<ComparisonResult | null>(null)
@@ -96,6 +99,47 @@ export default function Compare() {
           placeholder="Paste job description text here..."
           rows={18}
         />
+      </div>
+
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+        <label style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <span style={{ fontSize: 14, color: '#333' }}>JD Role</span>
+          <select
+            value={selectedJdRole}
+            onChange={(e) => setSelectedJdRole(e.target.value as any)}
+            style={{ padding: '6px 8px', borderRadius: 6 }}
+          >
+            {ROLES.map((r) => (
+              <option key={r} value={r}>{ROLE_LABELS[r]}</option>
+            ))}
+          </select>
+        </label>
+        <label style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <span style={{ fontSize: 14, color: '#333' }}>JD Level</span>
+          <select
+            value={selectedJdLevel}
+            onChange={(e) => setSelectedJdLevel(e.target.value as any)}
+            style={{ padding: '6px 8px', borderRadius: 6 }}
+          >
+            {LEVELS.map((l) => (
+              <option key={l} value={l}>{LEVEL_LABELS[l]}</option>
+            ))}
+          </select>
+        </label>
+        <button
+          onClick={() => setJd(getDummyJd(selectedJdRole, selectedJdLevel))}
+          style={{
+            background: '#10b981',
+            color: 'white',
+            padding: '8px 12px',
+            border: 'none',
+            borderRadius: 8,
+            fontWeight: 600,
+            cursor: 'pointer'
+          }}
+        >
+          Insert dummy JD
+        </button>
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
